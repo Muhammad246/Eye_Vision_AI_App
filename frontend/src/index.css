@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes pulse-scan {
+  0%, 100% {
+    transform: translateY(0%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 0.9;
+  }
+}
+
+.animate-scan-line {
+  animation: pulse-scan 2.2s ease-in-out infinite;
+}
+
+/* Keep the login form in view as browser chrome reduces the available height. */
+@media (min-width: 48rem) and (max-height: 930px) {
+  .auth-intro { padding-block: 3dvh; }
+  .auth-intro > div > p { margin-top: 3dvh; }
+  .auth-intro h2 {
+    margin-top: 1.6dvh;
+    font-size: clamp(2rem, min(4.2vw, 6.6dvh), 4rem);
+  }
+  .auth-intro h2 + p { margin-top: 1.6dvh; }
+  .auth-intro ul { margin-top: 3dvh; gap: 1.6dvh; }
+}
+@media (min-width: 48rem) and (max-height: 740px),
+       (min-width: 48rem) and (max-width: 75rem) and (max-height: 820px) {
+  .auth-intro li { align-items: center; }
+  .auth-intro li p { display: none; }
+  .auth-form { padding-block: 3dvh; }
+}
+@media (max-width: 47.999rem) and (max-height: 820px),
+       (max-height: 560px) {
+  [data-page="login"] .auth-intro { padding-block: 1rem; }
+  [data-page="login"] .auth-intro h2 { margin-top: .75rem; font-size: 1.5rem; }
+  [data-page="login"] .auth-intro h2 + p { margin-top: .5rem; line-height: 1.4; }
+  [data-page="login"] .auth-form { padding-block: 1rem; }
+  [data-page="login"] .auth-form h1 + p { margin-top: .375rem; line-height: 1.4; }
+  [data-page="login"] form { margin-top: 1rem; display: grid; gap: .875rem; }
+  [data-page="login"] form > * { margin-block: 0; }
+  [data-page="login"] form + p { margin-top: 1rem; }
+  [data-page="login"] form + p + p { margin-top: 1rem; padding-top: 1rem; }
+}
+@media (max-height: 700px) and (max-width: 47.999rem), (max-height: 520px) {
+  [data-page="login"] .auth-intro h2 + p,
+  [data-page="login"] .auth-form > div > p:last-child { display: none; }
+}
+@media (max-height: 520px) {
+  [data-page="login"] .auth-intro ul { display: none; }
+}

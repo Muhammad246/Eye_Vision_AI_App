@@ -1,0 +1,9 @@
+[build]
+builder = "RAILPACK"
+buildCommand = "cd frontend && npm ci --include=dev --no-audit --no-fund && VITE_API_BASE_URL=same-origin npm run build"
+
+[deploy]
+startCommand = "python -m app.railway"
+healthcheckPath = "/health/ready"
+healthcheckTimeout = 120
+numReplicas = 1
